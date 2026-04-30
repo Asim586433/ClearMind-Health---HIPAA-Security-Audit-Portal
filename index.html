@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ClearMind Health | HIPAA & Security Audit Portal</title>
+    <!-- Google Fonts & Simple CSS Reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* header / hero */
+        .hero {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1c4e6f 100%);
+            color: white;
+            padding: 2.5rem 2.8rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.8rem;
+        }
+
+        .meta-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-top: 1.8rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* tabs navigation */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border-bottom: 1px solid #e2edf2;
+            padding: 0 1.5rem;
+            gap: 0.2rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #4f6f8f;
+            transition: all 0.2s;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .tab-btn.active {
+            color: #1c6e8f;
+            border-bottom: 3px solid #1c6e8f;
+            background: #f9fdfe;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f0f6fa;
+            color: #0f4c5f;
+        }
+
+        /* content panels */
+        .tab-pane {
+            display: none;
+            padding: 2rem 2.5rem;
+            background: #ffffff;
+            border-top: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* cards & tables */
+        .risk-rating {
+            display: inline-block;
+            background: #eef2fa;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .severity-critical { background: #b91c1c; color: white; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; display: inline-block; }
+        .severity-high { background: #ea6a20; color: white; }
+        .severity-medium { background: #eab308; color: #2c2c2c; }
+        .severity-low { background: #2b9348; color: white; }
+
+        .finding-table, .gap-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.85rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .finding-table th, .gap-table th {
+            background: #eef2f7;
+            text-align: left;
+            padding: 0.9rem 0.8rem;
+            font-weight: 600;
+        }
+
+        .finding-table td, .gap-table td {
+            border-bottom: 1px solid #e2edf2;
+            padding: 0.9rem 0.8rem;
+            vertical-align: top;
+        }
+
+        .card-summary {
+            background: #f9fbfd;
+            border-left: 4px solid #2c7da0;
+            padding: 1.2rem;
+            border-radius: 16px;
+            margin: 1.5rem 0;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1rem 0 0.5rem;
+            color: #1f5068;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            margin: 1rem 0 0.5rem;
+            color: #2c5f7a;
+        }
+
+        .roadmap-step {
+            background: #f0f6fa;
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        .pill {
+            background: #e9ecef;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2edf2;
+            padding: 1.2rem 2.5rem;
+            font-size: 0.75rem;
+            color: #5a6e7c;
+        }
+
+        @media (max-width: 750px) {
+            .tab-pane { padding: 1.5rem; }
+            .hero { padding: 1.5rem; }
+            .finding-table th, .finding-table td, .gap-table td { padding: 0.6rem; font-size: 0.75rem; }
+        }
+        .sample-marker {
+            background: #fff3cd;
+            font-size: 0.7rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>Pre-Launch HIPAA & Security Audit Report</h1>
+        <p>ClearMind Health, Inc. — Behavioral Health SaaS | DigitalOcean + Next.js + FastAPI + PostgreSQL</p>
+        <div class="meta-grid">
+            <span>📅 Audit Period: [SAMPLE] April 1–28, 2026</span>
+            <span>🎯 Risk Rating: <strong style="color:#ffb347;">HIGH</strong> (Pre-launch blockers exist)</span>
+            <span>⚙️ Target Launch: [SAMPLE] 60 days from audit date</span>
+        </div>
+        <div class="badge">🔒 CONFIDENTIAL – For internal remediation & compliance planning</div>
+    </div>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab1">📋 Executive Summary</button>
+        <button class="tab-btn" data-tab="tab2">⚠️ SRA & Safeguards</button>
+        <button class="tab-btn" data-tab="tab3">📑 Policies & Incident</button>
+        <button class="tab-btn" data-tab="tab4">🔧 Findings & Roadmap</button>
+        <button class="tab-btn" data-tab="tab5">✅ Remediation Plan</button>
+    </div>
+
+    <!-- Tab 1: Executive Summary -->
+    <div id="tab1" class="tab-pane active">
+        <h2>Executive Summary</h2>
+        <p>[SAMPLE] ClearMind Health, Inc. is a pre-launch Behavioral Health SaaS handling PHI (session notes, diagnoses, treatment plans). Hosted on DigitalOcean (Droplets, Managed PostgreSQL, Spaces) with Next.js/FastAPI stack. This audit assesses HIPAA Security Rule, SOC 2 & HITRUST readiness.</p>
+        <div class="card-summary">
+            <strong>🎯 Overall Risk Rating: HIGH</strong> — Multiple Critical & High severity gaps exposing PHI to unauthorized access, breach or non-compliance. Launch not recommended without remediation of critical findings.
+        </div>
+        <h3>Top 3 Priority Findings</h3>
+        <table class="finding-table">
+            <thead><tr><th>Finding</th><th>Severity</th><th>Summary</th></tr></thead>
+            <tbody>
+                <tr><td>❌ Missing encryption at rest for DigitalOcean Spaces (PHI storage)</td><td><span class="severity-critical">Critical</span></td><td>Session notes/backups in Spaces without SSE or CMEK.</td></tr>
+                <tr><td>❌ No designated Security Official or RBAC policy</td><td><span class="severity-critical">Critical</span></td><td>HIPAA requires a named Security Official & role-based access matrix.</td></tr>
+                <tr><td>⚠️ Incomplete BAA execution with DigitalOcean & subcontractors</td><td><span class="severity-high">High</span></td><td>Partial BAA; no BAAs with analytics/error tracking touching PHI.</td></tr>
+            </tbody>
+        </table>
+        <p><span class="pill">Audit Scope:</span> Administrative, Physical, Technical safeguards, SRA completeness, IRP, Policies. Methodology: NIST SP 800-66r2, document reviews, gap analysis.</p>
+        <div class="sample-marker" style="display:inline-block;">[SAMPLE] dummy data used where client info missing — replace as needed</div>
+    </div>
+
+    <!-- Tab 2: SRA Review + Safeguards -->
+    <div id="tab2" class="tab-pane">
+        <h2>HIPAA Security Risk Assessment (SRA) Review</h2>
+        <p><strong>Current SRA draft status:</strong> incomplete — missing 15+ threat scenarios, inconsistent likelihood ratings, asset inventory partial.</p>
+        <h4>Selected Gap Examples</h4>
+        <table class="gap-table">
+            <tr><th>Threat Scenario</th><th>Status</th><th>Risk</th></tr>
+            <tr><td>Exposed API key from Next.js frontend</td><td>Not assessed</td><td>Critical</td></tr>
+            <tr><td>Misconfigured Spaces bucket (public read)</td><td>Partially assessed</td><td>High</td></tr>
+            <tr><td>Insider threat / disgruntled employee</td><td>Missing</td><td>High</td></tr>
+            <tr><td>Lost/stolen developer laptop with local PHI</td><td>Missing</td><td>High</td></tr>
+        </table>
+        <h3>Technical Safeguards Highlights</h3>
+        <table class="gap-table">
+            <tr><th>Control</th><th>Gap</th><th>Severity</th></tr>
+            <tr><td>Encryption-at-rest (Spaces)</td><td>Not enabled / unconfirmed</td><td><span class="severity-critical">Critical</span></td></tr>
+            <tr><td>Auto-logoff (Next.js frontend)</td><td>Sessions persist indefinitely</td><td><span class="severity-high">High</span></td></tr>
+            <tr><td>Audit log review</td><td>No schedule / no alerts</td><td><span class="severity-high">High</span></td></tr>
+            <tr><td>Integrity controls (PHI alteration detection)</td><td>Missing</td><td><span class="severity-high">High</span></td></tr>
+            <tr><td>HSTS / TLS enforcement</td><td>Partial, no HSTS preload</td><td>Medium</td></tr>
+        </table>
+        <h3>Administrative Safeguards Gaps</h3>
+        <ul style="margin-left:1.5rem;">
+            <li><strong>Security Official:</strong> None designated (Critical).</li>
+            <li><strong>Workforce training:</strong> Draft policy only, no annual training program or tracking.</li>
+            <li><strong>Contingency planning:</strong> DR plan missing RTO/RPO & emergency mode ops.</li>
+            <li><strong>BAAs:</strong> DigitalOcean partially executed; missing SendGrid/Sentry/any subprocessor BAAs.</li>
+        </ul>
+        <div class="card-summary">📌 Recommendation: Finalize SRA with full asset inventory, threat modeling (STRIDE), and re-evaluate likelihood/impact before launch.</div>
+    </div>
+
+    <!-- Tab 3: Policies & Incident Response -->
+    <div id="tab3" class="tab-pane">
+        <h2>Policies & Procedures Review</h2>
+        <table class="finding-table">
+            <tr><th>Policy Name</th><th>Status</th><th>Gap</th></tr>
+            <tr><td>HIPAA Security Policy</td><td>Draft</td><td>No sanction policy, no assigned official</td></tr>
+            <tr><td>Breach Notification Policy</td><td>Missing</td><td>No defined timelines / breach determination tree</td></tr>
+            <tr><td>Access Control Policy</td><td>Draft</td><td>Missing emergency access & auto-logoff</td></tr>
+            <tr><td>Media Disposal Policy</td><td>Missing</td><td>No secure destruction process</td></tr>
+            <tr><td>BAA Management Policy</td><td>Missing</td><td>No vendor oversight</td></tr>
+        </table>
+
+        <h3>Incident Response Plan (IRP) Assessment</h3>
+        <p>Current IRP draft includes basic roles/containment but lacks HIPAA Breach Notification Rule alignment:</p>
+        <ul>
+            <li>❌ No breach determination criteria (4-factor risk assessment).</li>
+            <li>❌ Missing 60-day patient notification timeline & OCR reporting process.</li>
+            <li>❌ No documentation retention plan (6 years).</li>
+            <li>⚠️ No tabletop exercises scheduled pre-launch.</li>
+        </ul>
+        <div class="card-summary"><strong>🔧 Remediation:</strong> Adopt HHS breach decision tree, draft notification templates, assign IR lead, and conduct tabletop exercise for lost encrypted device scenario.</div>
+
+        <h3>Physical Safeguards (Cloud + Endpoints)</h3>
+        <p>Relies on DigitalOcean data centers but no annual review of DO's SOC 2 physical controls. <strong>Gap:</strong> No endpoint encryption policy for employee workstations → High severity risk.</p>
+    </div>
+
+    <!-- Tab 4: SOC 2 / HITRUST Readiness + Key Findings -->
+    <div id="tab4" class="tab-pane">
+        <h2>SOC 2 & HITRUST Readiness Roadmap</h2>
+        <div class="roadmap-step">
+            <strong>📊 Current readiness SOC 2:</strong> ~35% across Security Trust Service Criteria. Major gaps: audit log review, vendor management, change management.
+        </div>
+        <div class="roadmap-step">
+            <strong>📈 HITRUST CSF (v11):</strong> ~15% maturity — missing vulnerability scanning, SDLC security, mobile device policy, penetration testing.
+        </div>
+        <h3>Phased Roadmap</h3>
+        <ul>
+            <li><strong>Phase 0 (Pre-launch, 30d):</strong> Fix Critical/High findings from this report + final SRA.</li>
+            <li><strong>Phase 1 (Months 1-3):</strong> Implement audit logging, access recertification, vendor risk program.</li>
+            <li><strong>Phase 2 (Months 4-9):</strong> SOC 2 Type I readiness assessment & gap remediation.</li>
+            <li><strong>Phase 3 (Months 10-18):</strong> HITRUST e1 certification readiness.</li>
+        </ul>
+        
+        <h3>Key Findings Summary (Partial list)</h3>
+        <table class="finding-table">
+            <thead><tr><th>ID</th><th>Finding</th><th>Severity</th><th>HIPAA Ref</th></tr></thead>
+            <tbody>
+                <tr><td>F1</td><td>DigitalOcean Spaces encryption at rest not enabled</td><td><span class="severity-critical">Critical</span></td><td>164.312(a)(2)(iv)</td></tr>
+                <tr><td>F2</td><td>No designated HIPAA Security Official</td><td><span class="severity-critical">Critical</span></td><td>164.308(a)(2)</td></tr>
+                <tr><td>F3</td><td>No auto-logoff on Next.js frontend</td><td><span class="severity-high">High</span></td><td>164.312(a)(2)(iii)</td></tr>
+                <tr><td>F4</td><td>Missing BAAs with DigitalOcean (fully executed) + subprocessors</td><td><span class="severity-high">High</span></td><td>164.308(b)(1)</td></tr>
+                <tr><td>F5</td><td>No audit log review schedule or alerts</td><td><span class="severity-high">High</span></td><td>164.312(b)</td></tr>
+                <tr><td>F6</td><td>Integrity controls missing (no detection of PHI alteration)</td><td><span class="severity-high">High</span></td><td>164.312(c)(1)</td></tr>
+                <tr><td>F7</td><td>Breach Notification Policy missing</td><td><span class="severity-critical">Critical</span></td><td>164.404-414</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Tab 5: Prioritized Remediation Plan & Next Steps -->
+    <div id="tab5" class="tab-pane">
+        <h2>Detailed Remediation Plan</h2>
+        <p>Pre-launch blockers (must-fix before go-live). Severity color code: Critical 🔴 | High 🟠 | Medium 🟡</p>
+        <table class="finding-table">
+            <thead><tr><th>#</th><th>Finding</th><th>Severity</th><th>Recommended Fix</th><th>Owner</th><th>Timeline (days)</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Spaces encryption (SSE) not enabled</td><td><span class="severity-critical">Critical</span></td><td>Enable default SSE-S3 or CMEK for all PHI buckets</td><td>CTO</td><td>Pre-launch (7)</td></tr>
+                <tr><td>2</td><td>No Security Official</td><td><span class="severity-critical">Critical</span></td><td>Appoint in writing; communicate to workforce</td><td>CEO</td><td>Pre-launch (3)</td></tr>
+                <tr><td>3</td><td>Missing Breach Notification Policy</td><td><span class="severity-critical">Critical</span></td><td>Adopt policy incl. 60-day notification & decision tree</td><td>Compliance Lead</td><td>Pre-launch (10)</td></tr>
+                <tr><td>4</td><td>No auto-logoff (Next.js)</td><td><span class="severity-high">High</span></td><td>Implement 15-min inactivity logout middleware</td><td>Frontend Lead</td><td>Pre-launch (10)</td></tr>
+                <tr><td>5</td><td>BAAs incomplete</td><td><span class="severity-high">High</span></td><td>Execute BAA with DigitalOcean & all third-parties (Sentry, etc.)</td><td>Compliance Lead</td><td>Pre-launch (14)</td></tr>
+                <tr><td>6</td><td>Workstation encryption & policy missing</td><td><span class="severity-high">High</span></td><td>Mandate full-disk encryption + endpoint protection policy</td><td>IT/CISO</td><td>Pre-launch (21)</td></tr>
+                <tr><td>7</td><td>No audit log review schedule</td><td><span class="severity-high">High</span></td><td>Deploy centralized logging (ELK) & weekly review cycle</td><td>DevOps</td><td>Pre-launch (14)</td></tr>
+                <tr><td>8</td><td>Integrity controls for PHI</td><td><span class="severity-high">High</span></td><td>Implement write-once audit trails or hash verification</td><td>Backend Lead</td><td>30 days post-launch</td></tr>
+                <tr><td>9</td><td>Workforce training not implemented</td><td><span class="severity-high">High</span></td><td>Deploy annual HIPAA training with LMS & attestation</td><td>HR/Compliance</td><td>Pre-launch (21)</td></tr>
+                <tr><td>10</td><td>No emergency access procedure</td><td><span class="severity-medium">Medium</span></td><td>Document break-glass process and logging</td><td>Security Lead</td><td>Pre-launch (14)</td></tr>
+            </tbody>
+        </table>
+        <div class="card-summary">
+            <strong>✅ Immediate next steps (executive summary):</strong><br>
+            1. Appoint Security Official by end of week.<br>
+            2. Enable DigitalOcean Spaces encryption + verify. <br>
+            3. Execute BAA with DO and all identified subprocessors.<br>
+            4. Finalize and publish Breach Notification Policy.<br>
+            5. Schedule pre-launch tabletop exercise (simulated breach).<br>
+            <em>Post-launch: schedule penetration test within 90 days, SOC 2 readiness engagement at month 6.</em>
+        </div>
+        <h3>Conclusion & Post-Launch Monitoring</h3>
+        <p>ClearMind Health shows strong technical foundation but is <strong>not yet HIPAA compliant for launch</strong>. Critical gaps discovered. After fixing the pre-launch blockers, the organization should maintain quarterly risk assessments, annual evaluation of security controls, and continuous workforce training. Engage external auditors for SOC 2 readiness within 6 months of launch. <br><br>
+        <span class="pill">📌 Final recommendation: Remediate Critical & High findings (above table) before any PHI enters production environment. Launch date must be postponed until the top 7 items are resolved.</span></p>
+        <footer style="background:transparent; padding-left:0; margin-top:1rem;">Audit performed by [SAMPLE] Jordan Wu, HCISPP, CISA — Report date: April 30, 2026. All [SAMPLE] markers indicate client-replaceable placeholders.</footer>
+    </div>
+    <footer>
+        <span>🔐 This report contains confidential findings for ClearMind Health remediation. Based on NIST 800-66r2, HIPAA Security Rule, and industry frameworks. Dummy/Sample data fields marked accordingly. </span>
+    </footer>
+</div>
+
+<script>
+    // simple tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+    
+    function activateTab(tabId) {
+        panes.forEach(pane => pane.classList.remove('active'));
+        const activePane = document.getElementById(tabId);
+        if(activePane) activePane.classList.add('active');
+        
+        tabBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('data-tab') === tabId) {
+                btn.classList.add('active');
+            }
+        });
+    }
+    
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            if(tabId) activateTab(tabId);
+        });
+    });
+    
+    // initial: ensure tab1 active and if hash present, handle
+    if(window.location.hash) {
+        const hashTab = window.location.hash.substring(1);
+        if(hashTab.startsWith('tab')) activateTab(hashTab);
+    }
+</script>
+</body>
+</html>
